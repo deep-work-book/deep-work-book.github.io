@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Work — Cal Newport · Complete Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1814;
+    --paper: #ffffff;
+    --page-bg: #f8f4ec;
+    --lamp: #f4c842;
+    --lamp-glow: #f9e07a;
+    --amber: #1a1814;
+    --amber-dark: #000000;
+    --charcoal: #2d2926;
+    --mist: #7a6e62;
+    --mist-light: #a89e94;
+    --cream: #faf6ef;
+    --warm-white: #fffdf8;
+    --border: #e2d9c8;
+    --border-dark: #c8bba6;
+    --hero-bg: #100e0b;
+    --card-bg: #fffbf4;
+    --text-main: #2a2520;
+    --text-secondary: #5a5248;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--page-bg);
+    color: var(--text-main);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.78;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO (dark, unchanged) ─────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--hero-bg);
+  }
+
+  .lamp-scene {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 220px; height: 280px;
+    z-index: 2;
+  }
+  .lamp-svg { width: 100%; height: 100%; }
+
+  .lamp-glow-cone {
+    position: absolute;
+    top: 160px; left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 240px solid transparent;
+    border-right: 240px solid transparent;
+    border-top: 560px solid rgba(244,200,66,0.07);
+    filter: blur(30px);
+    z-index: 1;
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  .lamp-glow-circle {
+    position: absolute;
+    top: 148px; left: 50%;
+    transform: translateX(-50%);
+    width: 90px; height: 40px;
+    background: radial-gradient(ellipse, rgba(244,200,66,0.55) 0%, transparent 70%);
+    filter: blur(8px);
+    z-index: 3;
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 320px 2rem 4rem;
+    color: #f5f0e8;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--lamp);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: #f5f0e8;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .hero-title span { color: var(--lamp); display: block; }
+
+  .hero-subtitle {
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #8c8070;
+    margin-top: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.8s forwards;
+  }
+
+  .hero-author {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    margin-top: 0.75rem;
+    opacity: 0;
+    animation: fadeUp 1s 1s forwards;
+  }
+
+  .hero-parts {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+
+  .hero-part-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid rgba(244,200,66,0.3);
+    padding: 0.5rem 1rem;
+    color: rgba(244,200,66,0.7);
+  }
+
+  .hero-part-badge.active { border-color: var(--lamp); color: var(--lamp); background: rgba(244,200,66,0.08); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 1.6s forwards;
+  }
+
+  .scroll-hint span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: #8c8070;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, #8c8070, transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 0.5; }
+    50% { transform: scaleY(1.3); opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MAIN NAV ────────────────────────────────── */
+  .main-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 12px rgba(26,24,20,0.06);
+  }
+
+  .nav-parts {
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .part-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mist-light);
+    padding: 0.65rem 2.5rem;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    margin-bottom: -1px;
+  }
+
+  .part-btn:hover { color: var(--amber); }
+  .part-btn.active { color: var(--amber-dark); border-bottom-color: var(--amber); font-weight: 700; }
+
+  .chapter-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mist);
+    padding: 0.8rem 1.6rem;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    color: var(--ink);
+    border-bottom-color: var(--lamp);
+    background: rgba(244,200,66,0.06);
+  }
+
+  /* ── PART PANELS ─────────────────────────────── */
+  .part-panel { display: none; }
+  .part-panel.active { display: block; }
+
+  /* ── CHAPTER SECTIONS ────────────────────────── */
+  .chapter-section {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 6rem 2rem 5rem;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s;
+    background: var(--page-bg);
+  }
+
+  .chapter-section.visible { display: block; }
+  .chapter-section.shown { opacity: 1; }
+
+  /* ── CHAPTER HEADER ─────────────────────────── */
+  .ch-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .ch-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 15vw, 10rem);
+    font-weight: 900;
+    line-height: 0.85;
+    color: rgba(232,148,58,0.08);
+    position: absolute;
+    right: 0;
+    top: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .ch-header {
+    position: relative;
+    margin-bottom: 3.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ch-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .ch-title em { color: var(--amber-dark); font-style: normal; }
+
+  .ch-tagline {
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--mist);
+    max-width: 580px;
+    line-height: 1.6;
+  }
+
+  /* ── BODY TEXT ──────────────────────────────── */
+  .body-text {
+    color: var(--text-secondary);
+    margin-bottom: 1.6rem;
+    font-size: 1.02rem;
+  }
+
+  .body-text strong { color: var(--ink); font-weight: 600; }
+
+  /* ── PULL QUOTE ─────────────────────────────── */
+  .pull-quote {
+    border-left: 3px solid var(--lamp);
+    padding: 1.5rem 0 1.5rem 2rem;
+    margin: 3rem 0;
+    background: linear-gradient(to right, rgba(244,200,66,0.07), transparent 80%);
+  }
+
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--charcoal);
+  }
+
+  .pull-quote cite {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-style: normal;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    color: var(--mist);
+    margin-top: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  /* ── KEY TERM ───────────────────────────────── */
+  .key-term {
+    background: rgba(244,200,66,0.07);
+    border: 1px solid rgba(244,200,66,0.25);
+    border-left: 3px solid var(--lamp);
+    padding: 1.75rem 2rem;
+    margin: 2.5rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .key-term::before {
+    content: 'KEY CONCEPT';
+    position: absolute;
+    top: 1rem; right: 1.25rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    opacity: 0.7;
+  }
+
+  .key-term-word {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--amber-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .key-term-def {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.72;
+  }
+
+  /* ── CONCEPT GRID ───────────────────────────── */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+
+  .concept-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--lamp);
+    padding: 1.75rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .concept-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(26,24,20,0.08);
+  }
+
+  .card-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .card-body {
+    font-size: 0.9rem;
+    color: var(--mist);
+    line-height: 1.68;
+  }
+
+  /* ── RULE LIST ──────────────────────────────── */
+  .rule-list { list-style: none; margin: 2rem 0; }
+
+  .rule-item {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .rule-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: rgba(232,148,58,0.2);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 3rem;
+    text-align: right;
+  }
+
+  .rule-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+  }
+
+  .rule-desc {
+    font-size: 0.92rem;
+    color: var(--mist);
+    line-height: 1.68;
+  }
+
+  /* ── STAT ROW ───────────────────────────────── */
+  .stat-row {
+    display: flex;
+    gap: 1.5rem;
+    margin: 3rem 0;
+    flex-wrap: wrap;
+  }
+
+  .stat-block {
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+    padding: 2rem 1rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--amber);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.13em;
+    color: var(--mist);
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    display: block;
+  }
+
+  /* ── COMPARISON ─────────────────────────────── */
+  .comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin: 3rem 0;
+    background: var(--border);
+  }
+
+  .comp-col { padding: 2rem; }
+  .comp-col:first-child { background: #f8f3ea; }
+  .comp-col:last-child { background: rgba(244,200,66,0.07); border-left: 2px solid var(--lamp); }
+
+  .comp-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .comp-col:first-child .comp-label { color: var(--mist); }
+  .comp-col:last-child .comp-label { color: var(--amber-dark); }
+
+  .comp-item {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    padding: 0.4rem 0;
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.58;
+  }
+
+  .comp-item::before { content: '—'; position: absolute; left: 0; color: var(--mist-light); }
+  .comp-col:last-child .comp-item::before { content: '✦'; color: var(--lamp); font-size: 0.65rem; top: 0.55rem; }
+
+  /* ── SECTION DIVIDER ────────────────────────── */
+  .section-break {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3.5rem 0;
+  }
+
+  .section-break::before, .section-break::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-break span { color: var(--lamp); font-size: 0.75rem; opacity: 0.7; }
+
+  /* ── TAKEAWAY BOX ───────────────────────────── */
+  .takeaway {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--amber);
+    padding: 2.5rem;
+    margin-top: 4rem;
+  }
+
+  .takeaway-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--amber-dark);
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .takeaway-label::after { content: ''; flex: 1; height: 1px; background: rgba(232,148,58,0.25); }
+
+  .takeaway ul { list-style: none; }
+
+  .takeaway ul li {
+    padding: 0.45rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+  }
+
+  .takeaway ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+    font-size: 0.7rem;
+    top: 0.6rem;
+  }
+
+  /* ── SECTION HEADER ─────────────────────────── */
+  .section-h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  /* ── RULE DEEP BOX (Part 2) ─────────────────── */
+  .rule-hero {
+    background: var(--ink);
+    color: #f5f0e8;
+    padding: 3rem;
+    margin: 3rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rule-hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,200,66,0.12) 0%, transparent 70%);
+  }
+
+  .rule-hero-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--lamp);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .rule-hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    font-weight: 900;
+    color: #f5f0e8;
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+  }
+
+  .rule-hero-title em { color: var(--lamp); font-style: normal; }
+
+  .rule-hero-sub {
+    font-size: 0.95rem;
+    color: rgba(245,240,232,0.6);
+    font-style: italic;
+  }
+
+  /* ── PHILOSOPHY MODE ─────────────────────────── */
+  .philosophy {
+    background: rgba(244,200,66,0.05);
+    border: 1px solid rgba(244,200,66,0.2);
+    padding: 2rem;
+    margin: 2.5rem 0;
+    border-radius: 0;
+    position: relative;
+  }
+
+  .philosophy::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    font-weight: 900;
+    color: var(--lamp);
+    opacity: 0.15;
+    position: absolute;
+    top: -1rem;
+    left: 1rem;
+    line-height: 1;
+  }
+
+  .philosophy p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--charcoal);
+    line-height: 1.65;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── SCHEDULE TABLE ─────────────────────────── */
+  .schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2.5rem 0;
+    font-size: 0.92rem;
+  }
+
+  .schedule-table th {
+    background: var(--ink);
+    color: var(--lamp);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.85rem 1.25rem;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .schedule-table td {
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+
+  .schedule-table tr:nth-child(even) td { background: var(--card-bg); }
+
+  .schedule-table td:first-child {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--amber-dark);
+    white-space: nowrap;
+    font-weight: 700;
+  }
+
+  /* ── HIGHLIGHT BOX ──────────────────────────── */
+  .highlight-box {
+    display: flex;
+    gap: 1.5rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    margin: 2.5rem 0;
+    align-items: flex-start;
+  }
+
+  .highlight-icon { font-size: 2.5rem; flex-shrink: 0; }
+
+  .highlight-content {}
+
+  .highlight-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+
+  .highlight-body { font-size: 0.93rem; color: var(--text-secondary); line-height: 1.68; }
+
+  /* ── CHAPTER BRIDGE ─────────────────────────── */
+  .chapter-bridge {
+    margin-top: 4rem;
+    padding: 2.5rem;
+    border: 1px dashed rgba(232,148,58,0.3);
+    text-align: center;
+  }
+
+  .chapter-bridge p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--mist);
+    margin-bottom: 0.75rem;
+  }
+
+  .chapter-bridge .next-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    color: var(--amber);
+    text-transform: uppercase;
+  }
+
+  /* ── PART DIVIDER ───────────────────────────── */
+  .part-divider {
+    background: var(--ink);
+    text-align: center;
+    padding: 4rem 2rem;
+    margin: 0;
+  }
+
+  .part-divider .part-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    color: var(--mist-light);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .part-divider .part-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 900;
+    color: #f5f0e8;
+  }
+
+  .part-divider .part-title em { color: var(--lamp); font-style: normal; }
+
+  .part-divider .part-sub {
+    font-style: italic;
+    color: rgba(245,240,232,0.5);
+    margin-top: 0.75rem;
+    font-size: 1rem;
+  }
+
+  /* ── LAW FORMULA ────────────────────────────── */
+  .formula-box {
+    background: var(--ink);
+    padding: 2.5rem;
+    margin: 3rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .formula-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center top, rgba(244,200,66,0.08) 0%, transparent 60%);
+  }
+
+  .formula-box .formula-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--mist-light);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .formula {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 3vw, 1.7rem);
+    font-weight: 700;
+    color: #f5f0e8;
+    line-height: 1.5;
+    position: relative;
+  }
+
+  .formula em { color: var(--lamp); font-style: normal; }
+
+  /* ── FOOTER ─────────────────────────────────── */
+  footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid var(--border);
+    background: var(--ink);
+  }
+
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: #8c8070;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  .lamp-arm { stroke: #e8d89a; stroke-width: 5; stroke-linecap: round; fill: none; }
+
+  /* ── RESPONSIVE ─────────────────────────────── */
+  @media (max-width: 640px) {
+    .comparison { grid-template-columns: 1fr; }
+    .nav-btn { padding: 0.75rem 0.85rem; font-size: 0.56rem; }
+    .hero-title { font-size: 4rem; }
+    .hero-content { padding-top: 280px; }
+    .rule-hero { padding: 2rem; }
+    .formula-box { padding: 1.75rem; }
+    .schedule-table { font-size: 0.82rem; }
+    .schedule-table td, .schedule-table th { padding: 0.65rem 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="lamp-glow-cone"></div>
+  <div class="lamp-glow-circle"></div>
+  <div class="lamp-scene">
+    <svg class="lamp-svg" viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="248" rx="38" ry="7" fill="#2a2520"/>
+      <rect x="93" y="220" width="14" height="32" rx="4" fill="#3a342e"/>
+      <line x1="100" y1="220" x2="78" y2="170" class="lamp-arm"/>
+      <line x1="78" y1="170" x2="108" y2="130" class="lamp-arm"/>
+      <circle cx="78" cy="170" r="5" fill="#e8d89a"/>
+      <circle cx="100" cy="220" r="5" fill="#e8d89a"/>
+      <polygon points="88,130 128,130 118,158 78,158" fill="#3a342e"/>
+      <polygon points="90,131 126,131 116,157 80,157" fill="#2d2820"/>
+      <ellipse cx="103" cy="155" rx="12" ry="6" fill="#f4c842" opacity="0.9">
+        <animate attributeName="opacity" values="0.8;1;0.8" dur="3s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="103" cy="155" rx="18" ry="9" fill="#f9e07a" opacity="0.3">
+        <animate attributeName="opacity" values="0.2;0.4;0.2" dur="3s" repeatCount="indefinite"/>
+      </ellipse>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Cal Newport · Complete Study Guide</p>
+    <h1 class="hero-title">DEEP<span>WORK</span></h1>
+    <p class="hero-subtitle">Rules for Focused Success in a Distracted World</p>
+    <p class="hero-author">Cal Newport · Complete Book Summary</p>
+    <div class="hero-parts">
+      <div class="hero-part-badge active">Part I · The Idea · Ch 1–3</div>
+      <div class="hero-part-badge active">Part II · The Rules · Ch 4–7</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Begin</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════ MAIN NAV ══════════════ -->
+<nav class="main-nav">
+  <div class="nav-parts">
+    <button class="part-btn active" onclick="showPart('part1', this)">Part I — The Idea</button>
+    <button class="part-btn" onclick="showPart('part2', this)">Part II — The Rules</button>
+  </div>
+
+  <!-- Part 1 chapter nav -->
+  <div id="nav-part1" class="chapter-nav">
+    <button class="nav-btn active" onclick="showChapter('ch1', this, 'part1')">Ch 1 — Deep Work</button>
+    <button class="nav-btn" onclick="showChapter('ch2', this, 'part1')">Ch 2 — Deep is Rare</button>
+    <button class="nav-btn" onclick="showChapter('ch3', this, 'part1')">Ch 3 — Deep is Meaningful</button>
+  </div>
+
+  <!-- Part 2 chapter nav -->
+  <div id="nav-part2" class="chapter-nav" style="display:none;">
+    <button class="nav-btn active" onclick="showChapter('ch4', this, 'part2')">Rule 1 — Work Deeply</button>
+    <button class="nav-btn" onclick="showChapter('ch5', this, 'part2')">Rule 2 — Embrace Boredom</button>
+    <button class="nav-btn" onclick="showChapter('ch6', this, 'part2')">Rule 3 — Quit Social Media</button>
+    <button class="nav-btn" onclick="showChapter('ch7', this, 'part2')">Rule 4 — Drain the Shallows</button>
+  </div>
+</nav>
+
+<!-- ══════════════ PART 1 ══════════════ -->
+<div id="part1" class="part-panel active">
+
+<!-- CHAPTER 1 -->
+<section id="ch1" class="chapter-section visible">
+  <div class="ch-header">
+    <div class="ch-number">1</div>
+    <p class="ch-eyebrow">Chapter One · Part I: The Idea</p>
+    <h2 class="ch-title"><em>Deep Work:</em><br>The New Currency of the Knowledge Economy</h2>
+    <p class="ch-tagline">Why the ability to focus without distraction is the most valuable skill of our era.</p>
+  </div>
+
+  <p class="body-text">Newport opens the book by introducing two radically different workers: <strong>Carl Jung</strong>, who retreated to a stone tower in Bollingen to do his most important thinking, and <strong>Adam Grant</strong>, a Wharton professor who batches his teaching into one semester so he can spend the other in uninterrupted research. Despite living decades apart, both share one trait: they fiercely protect long stretches of undistracted focus.</p>
+
+  <div class="key-term">
+    <div class="key-term-word">Deep Work</div>
+    <div class="key-term-def">Professional activities performed in a state of distraction-free concentration that push your cognitive capabilities to their limit. These efforts create new value, improve your skills, and are hard to replicate.</div>
+  </div>
+
+  <div class="key-term">
+    <div class="key-term-word">Shallow Work</div>
+    <div class="key-term-def">Noncognitively demanding, logistical-style tasks often performed while distracted. These efforts tend not to create much new value in the world and are easy to replicate.</div>
+  </div>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Two Supporting Hypotheses</h3>
+  <p class="body-text">Newport builds the entire book on two ideas he calls hypotheses — because he intends to prove them:</p>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <span class="card-icon">💡</span>
+      <div class="card-title">The Deep Work Hypothesis</div>
+      <div class="card-body">The ability to perform deep work is becoming increasingly <em>rare</em> at exactly the same time it is becoming increasingly <em>valuable</em>. The few who cultivate this skill and make it the core of their working life will thrive.</div>
+    </div>
+    <div class="concept-card">
+      <span class="card-icon">⚡</span>
+      <div class="card-title">Why It Matters Now</div>
+      <div class="card-body">Intelligent machines, automation, and global competition mean that only workers who can think deeply — mastering hard intellectual tasks and producing rare, high-quality output — will remain irreplaceable.</div>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    <p>Deep work is not some nostalgic affectation of writers and philosophers. It is, in Newport's view, the superpower of the 21st century — and almost everyone is giving it away for free.</p>
+    <cite>Core Argument · Chapter 1</cite>
+  </div>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Three Groups Who Will Thrive</h3>
+
+  <ul class="rule-list">
+    <li class="rule-item">
+      <div class="rule-num">1</div>
+      <div class="rule-content">
+        <div class="rule-title">High-Skilled Workers</div>
+        <div class="rule-desc">Those comfortable working with intelligent machines — data scientists, engineers, analysts, researchers. They combine technical fluency with deep thinking to produce results machines can't replicate.</div>
+      </div>
+    </li>
+    <li class="rule-item">
+      <div class="rule-num">2</div>
+      <div class="rule-content">
+        <div class="rule-title">The Superstars</div>
+        <div class="rule-desc">In a world of frictionless communication, there is no longer a local market for many skills. The best practitioner is now available to everyone globally — and the second-best is largely irrelevant. Being the best pays disproportionately.</div>
+      </div>
+    </li>
+    <li class="rule-item">
+      <div class="rule-num">3</div>
+      <div class="rule-content">
+        <div class="rule-title">The Owners</div>
+        <div class="rule-desc">Those with capital to invest in the machines transforming the economy. Newport acknowledges this path is not open to most readers, which is why the first two matter most.</div>
+      </div>
+    </li>
+  </ul>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">The Two Core Abilities</h3>
+  <p class="body-text">To join the high-skilled or superstar tier, you need two abilities — both depend entirely on deep work:</p>
+
+  <div class="stat-row">
+    <div class="stat-block">
+      <span class="stat-num">①</span>
+      <span class="stat-label">Master hard things quickly</span>
+    </div>
+    <div class="stat-block">
+      <span class="stat-num">②</span>
+      <span class="stat-label">Produce at elite quality &amp; speed</span>
+    </div>
+  </div>
+
+  <p class="body-text">These are not innate talents — they are <strong>trainable skills</strong>. Newport cites deliberate practice research (K. Anders Ericsson) to argue that improving at hard things requires sustained, uninterrupted mental effort. Shallow multitasking actively prevents that growth.</p>
+
+  <div class="takeaway">
+    <div class="takeaway-label">Chapter 1 Key Takeaways</div>
+    <ul>
+      <li>Deep work = focused, distraction-free, cognitively demanding work that creates real value.</li>
+      <li>Shallow work = email, meetings, admin tasks — easy to do but creates little lasting value.</li>
+      <li>The economy rewards rare, high-value output more than ever before.</li>
+      <li>Deep work is the skill that produces rare, high-value output — making it the most important skill to cultivate.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CHAPTER 2 -->
+<section id="ch2" class="chapter-section">
+  <div class="ch-header">
+    <div class="ch-number">2</div>
+    <p class="ch-eyebrow">Chapter Two · Part I: The Idea</p>
+    <h2 class="ch-title"><em>Deep Work</em><br>is Becoming Rare</h2>
+    <p class="ch-tagline">Why organizations systematically destroy the conditions for deep work — and why they're wrong to do so.</p>
+  </div>
+
+  <p class="body-text">If deep work is so valuable, why is it disappearing? Newport argues that a collection of behaviors — open-plan offices, constant connectivity, an always-on culture — are actively hostile to depth. The tragedy is that most companies don't realize it.</p>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">The Metric Black Hole</h3>
+
+  <div class="key-term">
+    <div class="key-term-word">The Metric Black Hole</div>
+    <div class="key-term-def">The inability of most businesses to accurately measure the value of different types of work. Without clear metrics, managers default to visible proxies — busyness, responsiveness, hours online — even when those proxies actively harm deep productivity.</div>
+  </div>
+
+  <p class="body-text">You can't easily measure the dollar value of a programmer's focused thinking. But you <em>can</em> count email response times and meeting attendance. This asymmetry is what kills deep work at scale.</p>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">The Three Trends Destroying Depth</h3>
+
+  <ul class="rule-list">
+    <li class="rule-item">
+      <div class="rule-num">1</div>
+      <div class="rule-content">
+        <div class="rule-title">The Rise of Connectivity Culture</div>
+        <div class="rule-desc">Email and instant messaging create an expectation of immediate response. Workers check inboxes dozens of times per day, shattering concentration. A single distraction costs not just the minutes spent — but 20+ minutes of cognitive ramp-up time to regain deep focus.</div>
+      </div>
+    </li>
+    <li class="rule-item">
+      <div class="rule-num">2</div>
+      <div class="rule-content">
+        <div class="rule-title">Open-Plan Office Design</div>
+        <div class="rule-desc">Designed to foster collaboration, open floors eliminate privacy. Deep thinkers need silence and solitude. Open offices replace these with constant ambient noise and social obligation — antithetical to concentrated thought.</div>
+      </div>
+    </li>
+    <li class="rule-item">
+      <div class="rule-num">3</div>
+      <div class="rule-content">
+        <div class="rule-title">The Cult of Connectivity</div>
+        <div class="rule-desc">Social media and "personal branding" push knowledge workers to maintain constant visibility online. Newport argues this is often mistaken for professional value — but the real work happens offline and in silence.</div>
+      </div>
+    </li>
+  </ul>
+
+  <div class="pull-quote">
+    <p>Busyness is a proxy for productivity. In the absence of clear indicators of what it means to be productive, many knowledge workers turn back toward the industrial-era metric of doing lots of stuff in a visible manner.</p>
+    <cite>Newport · "Busyness as Proxy for Productivity"</cite>
+  </div>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Shallow vs. Deep Productivity</h3>
+
+  <div class="comparison">
+    <div class="comp-col">
+      <div class="comp-label">Shallow Productivity (visible)</div>
+      <div class="comp-item">Responding immediately to every message</div>
+      <div class="comp-item">Long, frequent meetings</div>
+      <div class="comp-item">Always being reachable</div>
+      <div class="comp-item">Open-plan visibility</div>
+      <div class="comp-item">High email volume</div>
+    </div>
+    <div class="comp-col">
+      <div class="comp-label">Deep Productivity (invisible)</div>
+      <div class="comp-item">Batching communication into set windows</div>
+      <div class="comp-item">Long, uninterrupted work blocks</div>
+      <div class="comp-item">Periods of deliberate disconnection</div>
+      <div class="comp-item">Private, quiet workspaces</div>
+      <div class="comp-item">Fewer but more impactful outputs</div>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-block">
+      <span class="stat-num" style="font-size:2rem;">20+</span>
+      <span class="stat-label">Minutes lost to refocus after each interruption</span>
+    </div>
+    <div class="stat-block">
+      <span class="stat-num" style="font-size:2rem;">37%</span>
+      <span class="stat-label">Of work time in meetings (avg. knowledge worker)</span>
+    </div>
+    <div class="stat-block">
+      <span class="stat-num" style="font-size:2rem;">↓</span>
+      <span class="stat-label">Deep work capacity shrinking year over year</span>
+    </div>
+  </div>
+
+  <div class="takeaway">
+    <div class="takeaway-label">Chapter 2 Key Takeaways</div>
+    <ul>
+      <li>Deep work is being systematically destroyed by modern office culture — not maliciously, but carelessly.</li>
+      <li>The Metric Black Hole: we can't measure focused thinking, so we measure visible busyness instead.</li>
+      <li>Open offices, email culture, and social media are the three main culprits.</li>
+      <li>Because deep work is rare, those who master it will have a massive competitive advantage.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CHAPTER 3 -->
+<section id="ch3" class="chapter-section">
+  <div class="ch-header">
+    <div class="ch-number">3</div>
+    <p class="ch-eyebrow">Chapter Three · Part I: The Idea</p>
+    <h2 class="ch-title"><em>Deep Work</em><br>is Meaningful</h2>
+    <p class="ch-tagline">Why focused work doesn't just produce better output — it produces a better life.</p>
+  </div>
+
+  <p class="body-text">Newport shifts from economics to philosophy. He's no longer arguing that deep work is <em>useful</em> — he's arguing it is <em>meaningful</em>. How you spend your attention is how you spend your life, and depth is the path to a life that feels rich and significant.</p>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Three Arguments for Depth as Meaning</h3>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <span class="card-icon">🧠</span>
+      <div class="card-title">1 · The Neurological Argument</div>
+      <div class="card-body">Neuroscientist Winifred Gallagher: after surviving cancer, she noticed recovery depended on directing attention toward what mattered. Research confirms — your world is constructed from what you attend to. Deep engagement generates a richer, more satisfying experience of reality.</div>
+    </div>
+    <div class="concept-card">
+      <span class="card-icon">🌊</span>
+      <div class="card-title">2 · The Psychological Argument</div>
+      <div class="card-body">Csikszentmihalyi's "flow" research: the best moments in life occur when body or mind is stretched to its limits in a voluntary effort to accomplish something difficult. Deep work induces flow. Shallow work never can.</div>
+    </div>
+    <div class="concept-card">
+      <span class="card-icon">🔨</span>
+      <div class="card-title">3 · The Philosophical Argument</div>
+      <div class="card-body">Dreyfus and Kelly argue that craftsmanship — skillful engagement with a demanding task — is one of the few remaining sources of genuine meaning in a secular age. Mastery requires depth.</div>
+    </div>
+  </div>
+
+  <div class="key-term">
+    <div class="key-term-word">Attention as Reality</div>
+    <div class="key-term-def">Gallagher's central insight: "Who you are, what you think, feel, and do, what you love — is the sum of what you focus on." Deep work is meaningful not just because it produces valuable results, but because the act of focusing deeply creates a rich interior life.</div>
+  </div>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">The Flow State Requirements</h3>
+
+  <ul class="rule-list">
+    <li class="rule-item">
+      <div class="rule-num">→</div>
+      <div class="rule-content">
+        <div class="rule-title">Flow requires challenge matched to skill</div>
+        <div class="rule-desc">Too easy = boredom. Too hard = anxiety. The sweet spot — a task that stretches you just beyond your comfort zone — is where flow lives. Deep work creates exactly these conditions.</div>
+      </div>
+    </li>
+    <li class="rule-item">
+      <div class="rule-num">→</div>
+      <div class="rule-content">
+        <div class="rule-title">Flow requires clear goals and feedback</div>
+        <div class="rule-desc">Deep work on a well-defined problem provides both. Checking email provides neither — no mastery, no growth, no flow.</div>
+      </div>
+    </li>
+    <li class="rule-item">
+      <div class="rule-num">→</div>
+      <div class="rule-content">
+        <div class="rule-title">The paradox of leisure</div>
+        <div class="rule-desc">We believe relaxation makes us happy, but passive entertainment rarely generates flow. People end leisure feeling vaguely dissatisfied. The solution isn't more leisure — it's more meaningful activity.</div>
+      </div>
+    </li>
+  </ul>
+
+  <div class="pull-quote">
+    <p>A deep life is a good life. Not because depth generates more productivity — though it does — but because a life spent attending deeply to things that matter is, in the most fundamental sense, a meaningful life.</p>
+    <cite>Core Argument · Chapter 3</cite>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-block">
+      <span class="stat-num" style="font-size:1.4rem; line-height:1.3;">Neuro&shy;logical</span>
+      <span class="stat-label">Attention shapes your experienced reality</span>
+    </div>
+    <div class="stat-block">
+      <span class="stat-num" style="font-size:1.4rem; line-height:1.3;">Psycho&shy;logical</span>
+      <span class="stat-label">Flow produces the richest human experiences</span>
+    </div>
+    <div class="stat-block">
+      <span class="stat-num" style="font-size:1.4rem; line-height:1.3;">Philo&shy;sophical</span>
+      <span class="stat-label">Craftsmanship is a source of secular meaning</span>
+    </div>
+  </div>
+
+  <div class="takeaway">
+    <div class="takeaway-label">Chapter 3 Key Takeaways</div>
+    <ul>
+      <li>Deep work isn't just productive — it's meaningful. The act of focusing is itself enriching.</li>
+      <li>Neurologically: your experience of life is literally constructed from what you pay attention to.</li>
+      <li>Psychologically: flow states require deep work to access — and they are among the best human experiences.</li>
+      <li>Philosophically: craftsmanship through sustained effort is one of the most reliable sources of meaning available.</li>
+      <li>Part I conclusion: Deep work is rare, valuable, and meaningful — worth building your professional life around.</li>
+    </ul>
+  </div>
+
+  <div class="chapter-bridge">
+    <p>With Part I complete, Newport has established <em>why</em> deep work matters.<br>Part II turns to the <em>how</em> — four concrete Rules.</p>
+    <div class="next-tag">→ Switch to Part II above to continue</div>
+  </div>
+</section>
+
+</div><!-- /part1 -->
+
+<!-- ══════════════ PART 2 ══════════════ -->
+<div id="part2" class="part-panel">
+
+<div class="part-divider">
+  <p class="part-label">Part II</p>
+  <h2 class="part-title">The <em>Rules</em></h2>
+  <p class="part-sub">How to actually cultivate deep work in your life — four concrete, actionable rules</p>
+</div>
+
+<!-- CHAPTER 4 / RULE 1 -->
+<section id="ch4" class="chapter-section visible">
+  <div class="ch-header">
+    <div class="ch-number">4</div>
+    <p class="ch-eyebrow">Rule One · Chapter Four</p>
+    <h2 class="ch-title"><em>Work Deeply</em></h2>
+    <p class="ch-tagline">Depth is not a feeling — it's a practice. You must design rituals and routines that make deep work happen reliably, not just when inspiration strikes.</p>
+  </div>
+
+  <div class="rule-hero">
+    <div class="rule-hero-num">Rule 1 of 4</div>
+    <div class="rule-hero-title">You have a finite amount of <em>willpower</em> that becomes depleted as you use it.</div>
+    <div class="rule-hero-sub">The key to deep work is not forcing yourself to focus through sheer determination — it's building structures that make deep work the path of least resistance.</div>
+  </div>
+
+  <p class="body-text">Newport's central insight in Rule 1: willpower is a limited resource. You cannot simply decide to "focus more." You need to reduce the friction of entering deep work through <strong>rituals, routines, and the right environment</strong>.</p>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">The Four Deep Work Philosophies</h3>
+  <p class="body-text">Newport identifies four strategies people use to fit deep work into their lives. The right one depends on your circumstances:</p>
+
+  <ul class="rule-list">
+    <li class="rule-item">
+      <div class="rule-num">1</div>
+      <div class="rule-content">
+        <div class="rule-title">The Monastic Philosophy</div>
+        <div class="rule-desc">Eliminate or radically minimize shallow obligations — forever. Commit your life almost entirely to deep work. This is Jung retreating to Bollingen, or a novelist who refuses all email. Rare, but produces extraordinary results. Not viable for most knowledge workers.</div>
+      </div>
+    </li>
+    <li class="rule-item">
+      <div class="rule-num">2</div>
+      <div class="rule-content">
+        <div class="rule-title">The Bimodal Philosophy</div>
+        <div class="rule-desc">Divide your time clearly: some stretches are devoted entirely to deep work, the rest to everything else. You might take a full week or month each quarter for deep work, or work deeply Monday–Thursday and handle shallow work Friday. Requires control over your schedule.</div>
+      </div>
+    </li>
+    <li class="rule-item">
+      <div class="rule-num">3</div>
+      <div class="rule-content">
+        <div class="rule-title">The Rhythmic Philosophy</div>
+        <div class="rule-desc">Establish a daily habit of deep work at a fixed time. Newport calls this the "chain method" (popularized by Jerry Seinfeld) — work deeply for a set block every day and never break the chain. The most practical approach for most professionals: 3–4 hours of deep work each morning, before the world intrudes.</div>
+      </div>
+    </li>
+    <li class="rule-item">
+      <div class="rule-num">4</div>
+      <div class="rule-content">
+        <div class="rule-title">The Journalistic Philosophy</div>
+        <div class="rule-desc">Fit deep work wherever you can — switch into deep mode at any available window, no matter the hour or location. Named after journalists who can write on deadline anywhere, anytime. Requires experience with deep work; beginners can't flip the switch reliably on demand.</div>
+      </div>
+    </li>
+  </ul>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Ritualize Deep Work</h3>
+  <p class="body-text">Great thinkers across history — Darwin, Twain, Jung — didn't just work hard; they <strong>ritualized their deep work</strong>. A ritual removes the daily decision about whether, when, and how to work deeply. Newport says every ritual should specify:</p>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <span class="card-icon">📍</span>
+      <div class="card-title">Where you'll work</div>
+      <div class="card-body">A dedicated space — even just a specific chair or library spot — signals to your brain that it's time for depth. Novelty can also work: a coffee shop trip for a specific deliverable.</div>
+    </div>
+    <div class="concept-card">
+      <span class="card-icon">⏱</span>
+      <div class="card-title">How long you'll work</div>
+      <div class="card-body">Set a specific end time. "I'll work deeply until noon" is psychologically easier than open-ended sessions. Ambiguity kills focus.</div>
+    </div>
+    <div class="concept-card">
+      <span class="card-icon">🚫</span>
+      <div class="card-title">How you'll work</div>
+      <div class="card-body">Rules for the session: no internet? metrics tracked? notebook only? Structure within the session prevents decision fatigue and maintains depth.</div>
+    </div>
+    <div class="concept-card">
+      <span class="card-icon">☕</span>
+      <div class="card-title">How you'll support your work</div>
+      <div class="card-body">Coffee, exercise beforehand, a walk between sessions, food — physical supports matter for sustained cognition. Don't underestimate logistics.</div>
+    </div>
+  </div>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">The Grand Gesture</h3>
+  <p class="body-text">Sometimes you need to <strong>radically change your environment</strong> to signal the importance of a deep work session. Newport calls this the "Grand Gesture" — and it works because the investment itself increases the perceived importance of the task.</p>
+
+  <div class="highlight-box">
+    <div class="highlight-icon">✈️</div>
+    <div class="highlight-content">
+      <div class="highlight-title">J.K. Rowling checked into a hotel to finish Harry Potter</div>
+      <div class="highlight-body">Bill Gates holds "Think Weeks" — twice-yearly retreats in a remote cabin with no distractions, just books and memos. Peter Shankman flew to Tokyo and back just to write on the plane. The point: a significant investment creates a psychological commitment that routine can't match.</div>
+    </div>
+  </div>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Don't Work Alone (Sometimes)</h3>
+  <p class="body-text">Newport introduces a nuance: collaboration and deep work aren't always opposites. He points to Bell Labs' design — private offices for deep thinking, but open hallways that encouraged serendipitous collaboration. The key is the <strong>"hub and spoke" model</strong>: deep work happens in private, but ideas are exchanged in shared spaces.</p>
+
+  <div class="key-term">
+    <div class="key-term-word">The Whiteboard Effect</div>
+    <div class="key-term-def">Newport's term for the cognitive benefit of working through a hard problem with another expert. Two deep thinkers at a whiteboard can push each other past their individual limits — but only if both are deeply engaged, not multitasking.</div>
+  </div>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Execute Like a Business: The 4DX Framework</h3>
+  <p class="body-text">Newport adapts the "4 Disciplines of Execution" framework from business consulting to personal deep work practice:</p>
+
+  <table class="schedule-table">
+    <thead>
+      <tr>
+        <th>Discipline</th>
+        <th>What It Means</th>
+        <th>Deep Work Application</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Focus on Wildly Important Goals</td>
+        <td>Pick a small number of truly important targets</td>
+        <td>Identify one or two deep work goals that matter most right now</td>
+      </tr>
+      <tr>
+        <td>Act on Lead Measures</td>
+        <td>Track behaviors that predict success, not outcomes</td>
+        <td>Track deep work hours per day/week — not output (which lags)</td>
+      </tr>
+      <tr>
+        <td>Keep a Compelling Scoreboard</td>
+        <td>Visible tracking creates accountability and engagement</td>
+        <td>A physical calendar with daily deep work hours logged</td>
+      </tr>
+      <tr>
+        <td>Create a Cadence of Accountability</td>
+        <td>Regular review keeps you honest</td>
+        <td>Weekly review: what blocked depth? what enabled it?</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Be Lazy: The Importance of Downtime</h3>
+  <p class="body-text">Counter-intuitively, Newport insists that <strong>deliberate rest is essential to deep work</strong>. End the workday with a complete shutdown ritual. Don't check email after hours. Don't ruminate on work problems during leisure time.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <span class="card-icon">🌳</span>
+      <div class="card-title">Unconscious Insight</div>
+      <div class="card-body">The unconscious mind works on difficult problems during rest. Stepping away and genuinely relaxing allows diffuse thinking to generate insights that focused attention misses (Dijksterhuis's "unconscious thought theory").</div>
+    </div>
+    <div class="concept-card">
+      <span class="card-icon">🔋</span>
+      <div class="card-title">Attention Restoration</div>
+      <div class="card-body">Directed attention — the kind used for deep work — is a finite resource that depletes during the day. Rest, especially in natural environments, restores it. Evening deep work often costs the next morning's deep work.</div>
+    </div>
+    <div class="concept-card">
+      <span class="card-icon">🌙</span>
+      <div class="card-title">The Shutdown Ritual</div>
+      <div class="card-body">Newport's practice: at day's end, review tasks, plan tomorrow, then say "Shutdown complete." This verbal ritual signals to the brain that work is truly done — allowing genuine cognitive rest.</div>
+    </div>
+  </div>
+
+  <div class="takeaway">
+    <div class="takeaway-label">Rule 1 Key Takeaways</div>
+    <ul>
+      <li>Willpower depletes — build structures and rituals that make deep work automatic, not effortful.</li>
+      <li>Choose a philosophy that fits your life: Monastic, Bimodal, Rhythmic, or Journalistic.</li>
+      <li>Ritualize: specify where, when, how long, and under what rules you'll work deeply.</li>
+      <li>Use Grand Gestures when you need to break inertia and signal seriousness to yourself.</li>
+      <li>The 4DX framework: track deep work hours (lead measure), keep a scoreboard, review weekly.</li>
+      <li>Rest completely. The shutdown ritual protects the brain's capacity to go deep the next day.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CHAPTER 5 / RULE 2 -->
+<section id="ch5" class="chapter-section">
+  <div class="ch-header">
+    <div class="ch-number">5</div>
+    <p class="ch-eyebrow">Rule Two · Chapter Five</p>
+    <h2 class="ch-title"><em>Embrace Boredom</em></h2>
+    <p class="ch-tagline">Deep work requires training your ability to concentrate. But most people have trained their brains to demand constant stimulation — making focus neurologically difficult.</p>
+  </div>
+
+  <div class="rule-hero">
+    <div class="rule-hero-num">Rule 2 of 4</div>
+    <div class="rule-hero-title">If you seek <em>distraction</em> every time you're bored, you've trained your brain to be incapable of depth.</div>
+    <div class="rule-hero-sub">Concentration is a skill. Like any skill, it requires practice — including practice tolerating the discomfort of not being stimulated.</div>
+  </div>
+
+  <p class="body-text">Newport makes a distinction that surprises most people: <strong>it's not enough to avoid distractions during deep work sessions</strong>. If you spend your evenings bouncing between social media, Netflix, and your phone, you are actively training your brain to resist concentration even when you want to focus. Attention is not a switch — it's a muscle, and it atrophies with misuse.</p>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Don't Take Breaks from Distraction — Take Breaks from Focus</h3>
+
+  <p class="body-text">Most people think about managing distraction backwards. They decide to "focus for an hour" and then allow themselves to check their phone as a reward. Newport proposes inverting this:</p>
+
+  <div class="comparison">
+    <div class="comp-col">
+      <div class="comp-label">The Common Approach (wrong)</div>
+      <div class="comp-item">Default to connectivity; resist occasionally</div>
+      <div class="comp-item">"I'll focus for an hour, then check my phone"</div>
+      <div class="comp-item">Distraction is the baseline state</div>
+      <div class="comp-item">Treats focus as an effort against your nature</div>
+    </div>
+    <div class="comp-col">
+      <div class="comp-label">Newport's Inversion (correct)</div>
+      <div class="comp-item">Default to focus; allow internet at scheduled intervals</div>
+      <div class="comp-item">Schedule internet blocks in advance, then honor them</div>
+      <div class="comp-item">Focus is the baseline state</div>
+      <div class="comp-item">Treats distraction as a planned exception</div>
+    </div>
+  </div>
+
+  <p class="body-text">Even if your work requires internet access, this scheduling approach works. The key is that <strong>you decide when to be distracted, in advance</strong> — not in response to impulse. This trains the neural circuits of resistance.</p>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Work Like Teddy Roosevelt</h3>
+  <p class="body-text">Newport recounts how Theodore Roosevelt, as a Harvard student, crammed enormous amounts of studying into very short windows — by working with intense, single-minded focus for the brief time he had. Newport recommends mimicking this as a training drill:</p>
+
+  <div class="highlight-box">
+    <div class="highlight-icon">⏰</div>
+    <div class="highlight-content">
+      <div class="highlight-title">The Roosevelt Dash</div>
+      <div class="highlight-body">Estimate how long a task would normally take. Set a deadline that is significantly shorter — uncomfortably so. Work with total intensity to meet it. This trains the brain to sustain high concentration and builds the habit of complete engagement. Use it sparingly; it's not a constant mode.</div>
+    </div>
+  </div>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Meditate Productively</h3>
+  <p class="body-text">Newport recommends <strong>"productive meditation"</strong> as a technique for simultaneously developing concentration and solving problems. The idea: during a physical activity where your body is occupied but your mind is free (walking, jogging, driving), focus your attention on a single, well-defined professional problem.</p>
+
+  <ul class="rule-list">
+    <li class="rule-item">
+      <div class="rule-num">→</div>
+      <div class="rule-content">
+        <div class="rule-title">Identify the relevant variables</div>
+        <div class="rule-desc">Before beginning, clarify exactly what problem you're working on and what you need to figure out. Vague problems produce vague thinking.</div>
+      </div>
+    </li>
+    <li class="rule-item">
+      <div class="rule-num">→</div>
+      <div class="rule-content">
+        <div class="rule-title">Notice when your mind wanders</div>
+        <div class="rule-desc">It will. Gently redirect. This is the training — the act of noticing and returning builds concentration muscle just like meditation builds awareness.</div>
+      </div>
+    </li>
+    <li class="rule-item">
+      <div class="rule-num">→</div>
+      <div class="rule-content">
+        <div class="rule-title">Beware looping</div>
+        <div class="rule-desc">The mind often revisits comfortable, already-solved parts of a problem instead of advancing. Catch this and push forward: "I've established X — what do I need to figure out next?"</div>
+      </div>
+    </li>
+  </ul>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Memorize a Deck of Cards</h3>
+  <p class="body-text">This section surprises readers. Newport recommends the memory palace technique — not because memorizing cards is useful, but because <strong>structured memory training is one of the most effective ways to train concentration</strong>. Memory athletes like Ron White can memorize a shuffled deck in two minutes using vivid spatial associations. The practice builds exactly the kind of focused attention that deep work requires.</p>
+
+  <div class="formula-box">
+    <div class="formula-label">The Deep Attention Loop</div>
+    <div class="formula">Practice <em>tolerating boredom</em> → Build the capacity to <em>sustain focus</em> → Unlock the ability to do <em>deep work</em></div>
+  </div>
+
+  <div class="takeaway">
+    <div class="takeaway-label">Rule 2 Key Takeaways</div>
+    <ul>
+      <li>Concentration is a skill that must be trained — not just deployed. If you're distracted in leisure, you'll be distracted at work.</li>
+      <li>Invert your defaults: schedule internet blocks in advance and treat focus as your baseline state.</li>
+      <li>The Roosevelt Dash: set uncomfortably short deadlines to train intense engagement.</li>
+      <li>Productive meditation: use physical activity time to work through a single professional problem with full attention.</li>
+      <li>Embrace boredom. The discomfort of under-stimulation is what you're training against.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CHAPTER 6 / RULE 3 -->
+<section id="ch6" class="chapter-section">
+  <div class="ch-header">
+    <div class="ch-number">6</div>
+    <p class="ch-eyebrow">Rule Three · Chapter Six</p>
+    <h2 class="ch-title"><em>Quit Social Media</em></h2>
+    <p class="ch-tagline">Social media is engineered to be addictive and to colonize your attention. Treating it as optional requires a framework for rational decision-making.</p>
+  </div>
+
+  <div class="rule-hero">
+    <div class="rule-hero-num">Rule 3 of 4</div>
+    <div class="rule-hero-title">Network tools aren't inherently good or bad — but their <em>cost to your attention</em> must be weighed against their actual benefits.</div>
+    <div class="rule-hero-sub">The default justification — "it might be useful" — is not good enough. Anything might be useful. You need a more demanding standard.</div>
+  </div>
+
+  <p class="body-text">Newport is careful not to condemn all digital tools — he acknowledges that a journalist who needs to maintain a Twitter presence, for instance, may have legitimate reasons to use it. His argument is about <strong>how we decide</strong> to use these tools. Most people use a fatally weak standard.</p>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">The Any-Benefit Approach vs. The Craftsman Approach</h3>
+
+  <div class="comparison">
+    <div class="comp-col">
+      <div class="comp-label">Any-Benefit Approach (most people)</div>
+      <div class="comp-item">Use a tool if any possible benefit exists</div>
+      <div class="comp-item">"Facebook helps me keep in touch with people"</div>
+      <div class="comp-item">Ignores all costs to time, attention, and depth</div>
+      <div class="comp-item">Results in 10+ apps colonizing your attention</div>
+    </div>
+    <div class="comp-col">
+      <div class="comp-label">Craftsman Approach (Newport's standard)</div>
+      <div class="comp-item">Use a tool only if benefits outweigh all costs</div>
+      <div class="comp-item">"Does this significantly support my important goals?"</div>
+      <div class="comp-item">Accounts for attention cost, depth cost, time cost</div>
+      <div class="comp-item">Results in a small number of carefully chosen tools</div>
+    </div>
+  </div>
+
+  <div class="key-term">
+    <div class="key-term-word">The Craftsman Approach to Tool Selection</div>
+    <div class="key-term-def">Identify the core factors that determine success and happiness in your professional and personal life. Adopt a tool only if its positive impacts on these factors substantially outweigh its negative impacts. Apply this standard to all network tools and technologies you use.</div>
+  </div>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Apply the Law of the Vital Few</h3>
+  <p class="body-text">Newport invokes the <strong>80/20 principle</strong> (Pareto): in most domains, roughly 80% of the results come from 20% of the activities. The same applies to professional and social goals. Identify the top two or three goals in your professional and personal life, then identify the two or three most important activities that support each goal. Any tool that doesn't support those key activities is a candidate for elimination.</p>
+
+  <div class="highlight-box">
+    <div class="highlight-icon">🎯</div>
+    <div class="highlight-content">
+      <div class="highlight-title">The Exercise: Identify Your Core Goals</div>
+      <div class="highlight-body">Take a sheet of paper. Write your two most important professional goals and two most important personal/social goals. For each, list the two or three activities that matter most. Now ask: does Twitter / Instagram / LinkedIn / TikTok significantly support any of these activities? If not — and for most people, it doesn't — you have a rational basis for quitting.</div>
+    </div>
+  </div>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Quit Social Media (The Experiment)</h3>
+  <p class="body-text">Newport recommends a <strong>30-day experiment</strong>: quit all social media cold turkey for a month. Don't announce it. Don't delete accounts. Just stop. At the end of 30 days, ask two questions:</p>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <span class="card-icon">❓</span>
+      <div class="card-title">Question 1</div>
+      <div class="card-body">Would the last 30 days have been significantly worse if I hadn't been able to use this service? Be honest and specific — not "theoretically worse" but actually, materially worse in the things I care about.</div>
+    </div>
+    <div class="concept-card">
+      <span class="card-icon">❓</span>
+      <div class="card-title">Question 2</div>
+      <div class="card-body">Did people care that I wasn't there? Did I miss anything that actually mattered? Social media companies cultivate fear of missing out — test whether the fear is real.</div>
+    </div>
+  </div>
+
+  <p class="body-text">Newport's prediction: for most people, the honest answer to both questions is "no." Most social media use is habit and entertainment, not professional necessity — and its cost in deep attention is enormous.</p>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Don't Use the Internet to Entertain Yourself</h3>
+  <p class="body-text">Newport extends Rule 3 beyond social media to internet use in general. He cites Arnold Bennett's 1910 essay <em>How to Live on 24 Hours a Day</em>: most people treat leisure time as mental relaxation from demanding work — but Bennett argued this leads to passive, unfulfilling evenings. The solution isn't more Netflix; it's <strong>structured leisure with genuine engagement</strong>.</p>
+
+  <div class="philosophy">
+    <p>"If you want to eliminate the addictive pull of entertainment sites on your time and attention, give your brain a quality alternative." Newport's recommendation: plan your leisure. Read a challenging book. Learn an instrument. Train for something. Passive consumption — scrolling, binge-watching — doesn't restore the mind. It just occupies it differently.</p>
+  </div>
+
+  <div class="takeaway">
+    <div class="takeaway-label">Rule 3 Key Takeaways</div>
+    <ul>
+      <li>The "any-benefit" justification for social media is too weak — weigh actual costs to attention and depth.</li>
+      <li>The Craftsman Approach: adopt a tool only if its benefits substantially outweigh its costs to your core goals.</li>
+      <li>Apply the 80/20 rule: identify the vital activities that drive 80% of your results, and ruthlessly cut tools that don't serve them.</li>
+      <li>The 30-day experiment: quit cold turkey and honestly assess whether absence made your life worse.</li>
+      <li>Plan leisure intentionally — passive consumption trains a distracted brain just as much as social media does.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CHAPTER 7 / RULE 4 -->
+<section id="ch7" class="chapter-section">
+  <div class="ch-header">
+    <div class="ch-number">7</div>
+    <p class="ch-eyebrow">Rule Four · Chapter Seven</p>
+    <h2 class="ch-title"><em>Drain the Shallows</em></h2>
+    <p class="ch-tagline">Ruthlessly identify and reduce shallow work — the logistical, interruptible tasks that masquerade as productivity without creating real value.</p>
+  </div>
+
+  <div class="rule-hero">
+    <div class="rule-hero-num">Rule 4 of 4</div>
+    <div class="rule-hero-title">Shallow work is <em>not neutral</em> — it actively crowds out deep work and destroys the conditions that make it possible.</div>
+    <div class="rule-hero-sub">The goal is not to eliminate all shallow work — some is necessary. The goal is to identify it precisely and minimize it ruthlessly, protecting the time and cognitive space for depth.</div>
+  </div>
+
+  <p class="body-text">Newport opens this chapter with a counterintuitive observation: <strong>most knowledge workers have no idea what proportion of their time is spent on shallow vs. deep work</strong>. Before you can drain the shallows, you need to see them clearly.</p>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Schedule Every Minute of Your Day</h3>
+  <p class="body-text">Newport's most radical practical suggestion: before each workday, write out a schedule in 30-minute blocks. Assign every minute to an activity. This is not obsessive control — it's <strong>intentional planning</strong>. The schedule will break; that's expected. The point is to default to intention, not impulse.</p>
+
+  <div class="highlight-box">
+    <div class="highlight-icon">📋</div>
+    <div class="highlight-content">
+      <div class="highlight-title">A Sample Deep Work Day (Rhythmic Philosophy)</div>
+    </div>
+  </div>
+
+  <table class="schedule-table">
+    <thead>
+      <tr>
+        <th>Time Block</th>
+        <th>Activity</th>
+        <th>Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>6:00 – 7:00 AM</td>
+        <td>Exercise + review daily plan</td>
+        <td>Support / Prep</td>
+      </tr>
+      <tr>
+        <td>7:00 – 9:00 AM</td>
+        <td>Deep Work Block 1 — most important project</td>
+        <td>🔵 Deep</td>
+      </tr>
+      <tr>
+        <td>9:00 – 9:30 AM</td>
+        <td>Email batch check + responses</td>
+        <td>Shallow</td>
+      </tr>
+      <tr>
+        <td>9:30 – 11:30 AM</td>
+        <td>Deep Work Block 2 — writing / analysis</td>
+        <td>🔵 Deep</td>
+      </tr>
+      <tr>
+        <td>11:30 – 12:00 PM</td>
+        <td>Administrative tasks, scheduling</td>
+        <td>Shallow</td>
+      </tr>
+      <tr>
+        <td>12:00 – 1:00 PM</td>
+        <td>Lunch — complete mental break</td>
+        <td>Rest</td>
+      </tr>
+      <tr>
+        <td>1:00 – 2:30 PM</td>
+        <td>Deep Work Block 3 — or meetings (if unavoidable)</td>
+        <td>🔵 Deep / Mixed</td>
+      </tr>
+      <tr>
+        <td>2:30 – 4:00 PM</td>
+        <td>Shallow work: email, calls, reviews</td>
+        <td>Shallow</td>
+      </tr>
+      <tr>
+        <td>4:00 – 5:00 PM</td>
+        <td>Deep Work Block 4 — planning, reading, learning</td>
+        <td>🔵 Deep</td>
+      </tr>
+      <tr>
+        <td>5:00 PM</td>
+        <td>Shutdown ritual — "Shutdown complete"</td>
+        <td>Ritual</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Quantify the Depth of Every Activity</h3>
+  <p class="body-text">Newport offers a simple test for any work task — the <strong>Shallow Work Test</strong>:</p>
+
+  <div class="key-term">
+    <div class="key-term-word">The Shallow Work Test</div>
+    <div class="key-term-def">"How long would it take (in months) to train a smart, motivated recent college graduate with no experience in your field to complete this task?" If the answer is weeks or months, the task uses rare, hard-won expertise — it's deep. If the answer is days, or they could do it now, it's shallow. Apply this test to every recurring obligation.</div>
+  </div>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Ask Your Boss for a Shallow Work Budget</h3>
+  <p class="body-text">Newport's surprisingly bold advice: <strong>have a direct conversation with your manager</strong> about what percentage of your time should be spent on shallow work. Something like: "I want to make sure I'm spending my time in the right way — in a typical week, what percentage do you think should be non-cognitive tasks like email and meetings?"</p>
+
+  <p class="body-text">This conversation does two things: it establishes a mutual understanding of where deep work fits your role, and it gives you political cover to protect deep work time. Most managers, when asked directly, will agree that a knowledge worker should spend most of their time on cognitively demanding tasks — not email.</p>
+
+  <div class="section-break"><span>✦</span></div>
+
+  <h3 class="section-h3">Finish Your Work by 5:30</h3>
+  <p class="body-text">Newport practices what he calls <strong>"fixed-schedule productivity"</strong> — he ends work at a hard stop time (for him, 5:30 PM). This constraint forces him to be ruthlessly efficient during work hours: no shallow habits, no aimless browsing, no long unnecessary meetings. The constraint creates urgency that shallow workers never feel.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <span class="card-icon">✉️</span>
+      <div class="card-title">Become Hard to Reach</div>
+      <div class="card-body">Deliberately make it harder to contact you. Put more work on the sender by requiring specific, detailed messages before you respond. Use a "sender filter" on your website or email: I only respond to well-structured, specific requests. Vague "can we chat?" emails get ignored.</div>
+    </div>
+    <div class="concept-card">
+      <span class="card-icon">📤</span>
+      <div class="card-title">Do More Work When Sending</div>
+      <div class="card-body">Before sending any email, ask: "What is the project here? What is the next step? What's the most efficient response loop that closes this?" Write a complete email that preempts the follow-ups. Saves time for both parties.</div>
+    </div>
+    <div class="concept-card">
+      <span class="card-icon">🔕</span>
+      <div class="card-title">Don't Respond</div>
+      <div class="card-body">Newport's most radical advice: it's okay to not respond to some emails. "Professorial email sorting" — only respond to messages where a response would be clearly beneficial to your goals. Many emails resolve themselves if ignored.</div>
+    </div>
+  </div>
+
+  <div class="formula-box">
+    <div class="formula-label">Newport's Deep Life Equation</div>
+    <div class="formula">
+      <em>High-quality deep work</em> × (hours per day)<br>
+      <span style="color: rgba(245,240,232,0.4); font-size: 0.9em;">minus</span><br>
+      <em>Minimized shallow work</em><br>
+      <span style="color: rgba(245,240,232,0.4); font-size: 0.9em;">equals</span><br>
+      <em>Rare &amp; valuable output</em> → Thriving in the knowledge economy
+    </div>
+  </div>
+
+  <div class="takeaway">
+    <div class="takeaway-label">Rule 4 Key Takeaways</div>
+    <ul>
+      <li>Schedule every minute of your day in advance — not to rigidly control time, but to default to intention over impulse.</li>
+      <li>The Shallow Work Test: if a recent grad could learn to do it in weeks, it's shallow. If it takes months of expertise — that's deep.</li>
+      <li>Ask your manager for an explicit shallow work budget to get alignment and protect deep work time.</li>
+      <li>Fixed-schedule productivity: set a hard stop time. The constraint forces ruthless prioritization of deep work.</li>
+      <li>Make yourself hard to reach. Require effort from those contacting you. Don't respond to non-essential emails.</li>
+    </ul>
+  </div>
+
+  <!-- BOOK CLOSE -->
+  <div style="margin-top: 5rem; background: var(--ink); padding: 3rem; text-align: center; position: relative; overflow: hidden;">
+    <div style="position:absolute; inset:0; background: radial-gradient(ellipse at center, rgba(244,200,66,0.1) 0%, transparent 65%); pointer-events:none;"></div>
+    <p style="font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.25em; color:var(--mist-light); text-transform:uppercase; margin-bottom:1rem; position:relative;">Book Complete</p>
+    <p style="font-family:'Playfair Display',serif; font-size:clamp(1.3rem,3vw,2rem); font-weight:700; color:#f5f0e8; line-height:1.4; position:relative;">A deep life is not just a productive life.<br><span style="color:var(--lamp);">It is the good life.</span></p>
+    <p style="font-family:'Source Serif 4',serif; font-style:italic; color:rgba(245,240,232,0.45); margin-top:1.25rem; font-size:0.95rem; position:relative;">Deep work is rare. Deep work is valuable. Deep work is meaningful.<br>The rules exist to help you claim it.</p>
+    <div style="width:40px; height:1px; background:var(--lamp); opacity:0.5; margin:2rem auto 0;"></div>
+    <p style="font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.2em; color:var(--amber); text-transform:uppercase; margin-top:1.5rem; position:relative;">Cal Newport · Deep Work</p>
+  </div>
+
+</section>
+
+</div><!-- /part2 -->
+
+<!-- FOOTER -->
+<footer>
+  <p>Deep Work · Cal Newport · Complete Study Guide · Parts I &amp; II</p>
+  <p style="margin-top:0.5rem;">This guide is for educational purposes only.</p>
+</footer>
+
+<script>
+  // ── Part switching ──────────────────────────────────────────────
+  function showPart(partId, btn) {
+    document.querySelectorAll('.part-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.part-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(partId).classList.add('active');
+    btn.classList.add('active');
+
+    // swap chapter navs
+    document.getElementById('nav-part1').style.display = partId === 'part1' ? 'flex' : 'none';
+    document.getElementById('nav-part2').style.display = partId === 'part2' ? 'flex' : 'none';
+
+    // show first chapter of that part
+    const firstChap = document.querySelector(`#${partId} .chapter-section`);
+    document.querySelectorAll(`#${partId} .chapter-section`).forEach(s => s.classList.remove('visible', 'shown'));
+    firstChap.classList.add('visible');
+    setTimeout(() => firstChap.classList.add('shown'), 20);
+
+    // reset nav buttons for that part
+    const navEl = document.getElementById(`nav-${partId}`);
+    navEl.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    navEl.querySelector('.nav-btn').classList.add('active');
+
+    window.scrollTo({ top: document.querySelector('.main-nav').offsetTop - 10, behavior: 'smooth' });
+  }
+
+  // ── Chapter switching ───────────────────────────────────────────
+  function showChapter(id, btn, partId) {
+    const part = document.getElementById(partId);
+    part.querySelectorAll('.chapter-section').forEach(s => s.classList.remove('visible', 'shown'));
+    document.getElementById(`nav-${partId}`).querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+    const target = document.getElementById(id);
+    target.classList.add('visible');
+    btn.classList.add('active');
+    setTimeout(() => target.classList.add('shown'), 20);
+
+    window.scrollTo({ top: document.querySelector('.main-nav').offsetTop - 10, behavior: 'smooth' });
+  }
+
+  // Init
+  document.getElementById('ch1').classList.add('shown');
+  document.getElementById('ch4').classList.add('shown');
+</script>
+</body>
+</html>
